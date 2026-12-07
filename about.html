@@ -102,8 +102,7 @@
         <p>
           如果您在使用計算機的過程中發現數據異常、頁面顯示問題，或有想新增的功能建議，歡迎直接填寫下方表單回報：
         </p>
-
-        <form id="feedbackForm" class="space-y-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5">
+        <form action="https://formsubmit.co/s19327688@gmail.com" method="POST" class="space-y-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5"></form>
           <div>
             <label for="feedbackType" class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">類型</label>
             <select id="feedbackType" name="類型"
@@ -133,6 +132,7 @@
           <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
           <input type="hidden" name="_subject" value="台股計算工具箱－網站問題回報">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://s19327688.github.io/about.html">
 
           <p id="feedbackStatus" class="text-sm font-medium hidden" aria-live="polite"></p>
 
@@ -156,45 +156,5 @@
   <div id="site-footer"></div>
 
   <script src="./common.js"></script>
-  <script>
-    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/s19327688@gmail.com';
-
-    document.getElementById('feedbackForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const form = e.target;
-      const statusEl = document.getElementById('feedbackStatus');
-      const submitBtn = document.getElementById('feedbackSubmit');
-
-      // 蜜罐欄位被機器人填寫時直接忽略
-      if (form.querySelector('input[name="_honey"]').value) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = '送出中...';
-      statusEl.className = 'text-sm font-medium text-slate-500 dark:text-slate-400';
-      statusEl.textContent = '正在傳送您的回報...';
-
-      try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
-        });
-
-        if (res.ok) {
-          statusEl.className = 'text-sm font-medium text-green-600 dark:text-green-400';
-          statusEl.textContent = '感謝您的回報！我們已收到訊息，會盡快處理。';
-          form.reset();
-        } else {
-          throw new Error('HTTP ' + res.status);
-        }
-      } catch (err) {
-        statusEl.className = 'text-sm font-medium text-red-600 dark:text-red-400';
-        statusEl.textContent = '傳送失敗，請稍後再試一次。';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '送出';
-      }
-    });
-  </script>
 </body>
 </html>

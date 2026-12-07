@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>台股除權息參考價計算機｜填權息漲幅與股利試算｜台股計算工具箱</title>
-  <meta name="description" content="免費台股除權息參考價試算工具，輸入除權息前收盤價、現金股利與股票股利，即時計算開盤平盤參考價、填權息所需漲幅與配發總股數。">
-  <meta name="keywords" content="除權息參考價計算機, 除息計算, 除權計算, 填權息漲幅, 現金股利, 股票股利試算">
+  <title>台股除權息參考價計算機｜二代健保 2.11% 與 8.5% 股利抵稅試算｜台股計算工具箱</title>
+  <meta name="description" content="免費台股除權息參考價試算工具，輸入收盤價、現金股利與股票股利，即時計算開盤平盤參考價、填權息漲幅、二代健保補充保費 2 萬元門檻（2.11%）與 8.5% 股利可抵減稅額。">
+  <meta name="keywords" content="除權息參考價計算機, 除息計算, 除權計算, 填權息漲幅, 二代健保補充保費計算, 8.5%股利抵減稅額, 現金股利試算">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://s19327688.github.io/dividend.html">
+  <link rel="canonical" href="https://你的帳號.github.io/dividend.html">
 
   <!-- Open Graph / Social Media -->
-  <meta property="og:title" content="台股除權息參考價與填權息計算機｜台股計算工具箱">
-  <meta property="og:description" content="一鍵試算除權息開盤參考價、填權息漲幅、預估現金股利與配股後總股數。">
-  <meta property="og:url" content="https://s19327688.github.io/dividend.html">
+  <meta property="og:title" content="台股除權息參考價、二代健保與 8.5% 抵稅計算機｜台股計算工具箱">
+  <meta property="og:description" content="一鍵試算除權息開盤參考價、填權息漲幅、二代健保補充保費（2.11%）與 8.5% 股利可抵減稅額。">
+  <meta property="og:url" content="https://你的帳號.github.io/dividend.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="台股計算工具箱">
   <meta property="og:locale" content="zh_TW">
@@ -25,7 +25,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "台股除權息參考價計算機",
+    "name": "台股除權息參考價與股利稅費計算機",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
@@ -46,10 +46,18 @@
       },
       {
         "@type": "Question",
-        "name": "什麼是填權息？",
+        "name": "二代健保補充保費 2 萬元門檻怎麼算？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "除權息當日股價會依配發的股利等比例向下調整，當後續股價重新漲回「除權息前一日收盤價」時，即稱為完成填權息，代表投資人真正賺進股利。"
+          "text": "單次領取同一檔股票的現金股利與股票股利（按面額 10 元計算）合計達新台幣 20,000 元（含）以上時，就全額扣繳 2.11% 補充保費，單次計費上限為 1,000 萬元。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "8.5% 股利可抵減稅額有上限嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "選擇股利合併計稅時，可享股利總額 8.5% 的可抵減稅額，每一申報戶全年最高上限為新台幣 80,000 元（約對應 94.1 萬元股利）。"
         }
       }
     ]
@@ -73,15 +81,17 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
 
+  <!-- 共用導覽列（由 common.js 渲染）-->
   <div id="site-navbar" class="sticky top-0 z-30 min-h-[56px] bg-slate-900"></div>
 
   <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-grow">
     <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-6">
       <div class="mb-5">
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">台股除權息參考價試算</h1>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">輸入除權息前收盤價與配息配股金額，即時計算平盤參考價與填權息所需漲幅。</p>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">台股除權息參考價與股利稅費試算</h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">即時計算平盤參考價、填權息漲幅、二代健保補充保費（2.11%）與 8.5% 股利抵稅額。</p>
       </div>
 
+      <!-- 輸入區 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <div>
           <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">除權息前一日收盤價（元）</label>
@@ -100,14 +110,20 @@
         <div>
           <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">持有股數（1張＝1,000股）</label>
           <div class="flex items-stretch rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
-            <button type="button" onclick="stepNumber('divShares', -100, 0, null, 0, calcDiv)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">−</button>
+            <button type="button" onclick="stepNumber('divShares', -1000, 0, null, 0, calcDiv)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">−</button>
             <input type="number" id="divShares" value="1000" min="0" inputmode="numeric" onfocus="this.select()" oninput="calcDiv()"
-              class="w-full px-3.5 py-2.5 bg-transparent text-center sm:text-left outline-none text-base">
-            <button type="button" onclick="stepNumber('divShares', 100, 0, null, 0, calcDiv)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">＋</button>
+              class="w-full px-3.5 py-2.5 bg-transparent text-center sm:text-left outline-none text-base font-semibold">
+            <button type="button" onclick="stepNumber('divShares', 1000, 0, null, 0, calcDiv)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">＋</button>
             <div class="hidden sm:flex flex-col border-l border-slate-300 dark:border-slate-700 w-8">
-              <button type="button" onclick="stepNumber('divShares', 100, 0, null, 0, calcDiv)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs border-b border-slate-300 dark:border-slate-700">▲</button>
-              <button type="button" onclick="stepNumber('divShares', -100, 0, null, 0, calcDiv)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs">▼</button>
+              <button type="button" onclick="stepNumber('divShares', 1000, 0, null, 0, calcDiv)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs border-b border-slate-300 dark:border-slate-700">▲</button>
+              <button type="button" onclick="stepNumber('divShares', -1000, 0, null, 0, calcDiv)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs">▼</button>
             </div>
+          </div>
+          <div class="flex gap-1.5 mt-2">
+            <button type="button" onclick="setDivShares(1000)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">1張</button>
+            <button type="button" onclick="setDivShares(3000)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">3張</button>
+            <button type="button" onclick="setDivShares(5000)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">5張</button>
+            <button type="button" onclick="setDivShares(10000)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">10張</button>
           </div>
         </div>
 
@@ -140,8 +156,25 @@
         </div>
       </div>
 
+
+      <!-- 免扣二代健保切換開關 -->
+      <div class="mb-6 flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+        <div>
+          <label for="exemptNhi" class="text-sm font-medium text-slate-800 dark:text-slate-100 cursor-pointer block">
+            免扣二代健保（平準金／海外配息／資本公積）
+          </label>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            開啟後免計 2.11% 補充保費，亦不計入境內 8.5% 股利可抵減稅額
+          </p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+          <input type="checkbox" id="exemptNhi" onchange="calcDiv()" class="sr-only peer">
+          <div class="w-11 h-6 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-blue-500 peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+        </label>
+      </div>
       <!-- 結果卡片 -->
-      <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
+      <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700 space-y-4">
+        <!-- 第一列：參考價與填權息 -->
         <div class="grid grid-cols-2 gap-4 pb-4 border-b border-slate-200 dark:border-slate-700">
           <div>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">除權息參考價（平盤價）</p>
@@ -153,49 +186,92 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-4 pt-4 text-sm">
+        <!-- 第二列：股利與股數 -->
+        <div class="grid grid-cols-3 gap-3 pb-4 border-b border-slate-200 dark:border-slate-700 text-sm">
           <div>
             <span class="text-slate-500 dark:text-slate-400 block text-xs">預估現金股利</span>
-            <span id="res-totalCash" class="font-bold text-slate-900 dark:text-white">5,000 元</span>
+            <span id="res-totalCash" class="font-bold text-slate-900 dark:text-white text-base">5,000 元</span>
           </div>
           <div>
             <span class="text-slate-500 dark:text-slate-400 block text-xs">預估配發股數</span>
-            <span id="res-totalStock" class="font-bold text-slate-900 dark:text-white">100 股</span>
+            <span id="res-totalStock" class="font-bold text-slate-900 dark:text-white text-base">100 股</span>
           </div>
           <div>
             <span class="text-slate-500 dark:text-slate-400 block text-xs">除權息後總股數</span>
-            <span id="res-afterShares" class="font-bold text-slate-900 dark:text-white">1,100 股</span>
+            <span id="res-afterShares" class="font-bold text-slate-900 dark:text-white text-base">1,100 股</span>
+          </div>
+        </div>
+
+        <!-- 第三列：二代健保與 8.5% 抵稅試算 -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span>本次課稅與健保計算基準（現金＋配股面額 10 元）：</span>
+            <span id="res-divIncome" class="font-bold text-slate-800 dark:text-slate-200 text-sm">6,000 元</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 二代健保補充保費 -->
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">二代健保補充保費（2.11%）</span>
+                <span id="res-nhiBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700 dark:bg-green-950/60 dark:text-green-400">未達 2 萬免扣</span>
+              </div>
+              <p id="res-nhiFee" class="text-lg font-bold text-slate-900 dark:text-white mt-1.5">0 元</p>
+              <p id="res-netCash" class="text-xs text-slate-500 dark:text-slate-400 mt-1">扣健保後實領現金：5,000 元</p>
+            </div>
+
+            <!-- 8.5% 股利可抵減稅額 -->
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">8.5% 股利可抵減稅額</span>
+                <span id="res-taxBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400">合併計稅適用</span>
+              </div>
+              <p id="res-taxCredit" class="text-lg font-bold text-blue-600 dark:text-blue-400 mt-1.5">510 元</p>
+              <p id="res-taxNote" class="text-xs text-slate-500 dark:text-slate-400 mt-1">每申報戶全年抵減上限 80,000 元</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SEO 公式說明與 FAQ -->
-    <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+    <article class="mt-6 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
       <div>
-        <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">除權息參考價計算公式</h2>
+        <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">除權息參考價與稅費計算規則</h2>
         <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-3 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200">
           除權息參考價 ＝ (除權息前一日收盤價 − 現金股利) ÷ (1 ＋ 股票股利 ÷ 10)
         </div>
-        <p class="mt-2">註：實際開盤平盤價會依台股升降單位進行四捨五入或無條件捨去調整，請以臺灣證券交易所當日公告為準。</p>
+        <ul class="list-disc pl-5 mt-3 space-y-1.5">
+          <li><strong>二代健保補充保費：</strong>同一檔股票單次領取的現金股利與股票股利（按面額 10 元計）合計達 <code>20,000 元</code>（含）以上，須就全額扣繳 <code>2.11%</code>（單次計費上限 1,000 萬元）。若屬 ETF 收益平準金、資本公積或海外所得配息則免扣。</li>
+          <li><strong>8.5% 股利可抵減稅額：</strong>報稅採「合併計稅」時可享股利總額 <code>8.5%</code> 抵減，每一申報戶全年上限 <code>80,000 元</code>。</li>
+        </ul>
       </div>
       <div>
-        <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">常見問題（FAQ）</h2>
-        <h3 class="font-semibold text-slate-800 dark:text-slate-200 mt-2">領股利需要扣二代健保補充保費嗎？</h3>
-        <p class="mt-1">單筆現金股利或股票股利總額達新台幣 20,000 元（含）以上時，依法須扣繳 2.11% 二代健保補充保費（若為資本公積配發現金則免扣）。</p>
+        <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">延伸閱讀</h2>
+        <p>
+          想了解「合併計稅 8.5%」與「28% 分離課稅」哪個比較划算，或哪些高股息 ETF 配息免扣二代健保，歡迎查看
+          <a href="./dividend-guide.html" class="text-blue-600 dark:text-blue-400 underline font-medium">台股除權息、股利所得稅與二代健保完整教學</a>。
+        </p>
       </div>
     </article>
   </main>
 
-  <div id="site-footer"></div>
+  <!-- 共用頁尾（由 common.js 渲染）-->
+  <div id="site-footer" data-disclaimer="免責聲明：本網站試算結果僅供參考，實際除權息參考價、二代健保代扣金額與所得稅額請以交易所、股務代理及國稅局公告為準。"></div>
 
   <script src="./common.js"></script>
   <script>
+    function setDivShares(val) {
+      document.getElementById('divShares').value = val;
+      calcDiv();
+    }
+
     function calcDiv() {
       const close = parseFloat(document.getElementById('divClose').value) || 0;
       const shares = parseFloat(document.getElementById('divShares').value) || 0;
       const cashDiv = parseFloat(document.getElementById('cashDiv').value) || 0;
       const stockDiv = parseFloat(document.getElementById('stockDiv').value) || 0;
+      const isExempt = document.getElementById('exemptNhi').checked;
 
       const denominator = 1 + (stockDiv / 10);
       const refPrice = close > 0 ? Math.max(0, (close - cashDiv) / denominator) : 0;
@@ -205,11 +281,81 @@
       const totalStock = Math.floor(shares * (stockDiv / 10));
       const afterShares = shares + totalStock;
 
+      // 股票股利依法以面額 10 元計入股利所得與二代健保計算基準
+      const divIncome = totalCash + totalStock * 10;
+
+      // 更新基本試算結果
       document.getElementById('res-refPrice').textContent = `${refPrice.toFixed(2)} 元`;
       document.getElementById('res-fillPct').textContent = `+${fillPct.toFixed(2)}%`;
       document.getElementById('res-totalCash').textContent = `${fmtInt(totalCash)} 元`;
       document.getElementById('res-totalStock').textContent = `${fmtInt(totalStock)} 股`;
       document.getElementById('res-afterShares').textContent = `${fmtInt(afterShares)} 股`;
+      document.getElementById('res-divIncome').textContent = isExempt
+        ? `${fmtInt(divIncome)} 元（免計項目）`
+        : `${fmtInt(divIncome)} 元`;
+
+      const nhiBadge = document.getElementById('res-nhiBadge');
+      const nhiFeeEl = document.getElementById('res-nhiFee');
+      const netCashEl = document.getElementById('res-netCash');
+      const taxBadge = document.getElementById('res-taxBadge');
+      const taxCreditEl = document.getElementById('res-taxCredit');
+      const taxNote = document.getElementById('res-taxNote');
+
+      if (isExempt) {
+        // 免扣模式：平準金／海外配息／資本公積
+        nhiBadge.textContent = '免扣項目';
+        nhiBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700 dark:bg-green-950/60 dark:text-green-400';
+        nhiFeeEl.textContent = '0 元';
+        nhiFeeEl.className = 'text-lg font-bold text-slate-900 dark:text-white mt-1.5';
+        netCashEl.textContent = `實領現金：${fmtInt(totalCash)} 元（免代扣健保費）`;
+
+        taxBadge.textContent = '不計入股利稅';
+        taxBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300';
+        taxCreditEl.textContent = '0 元';
+        taxCreditEl.className = 'text-lg font-bold text-slate-400 dark:text-slate-500 mt-1.5';
+        taxNote.textContent = '平準金、海外配息與資本公積不適用 8.5% 抵稅';
+        return;
+      }
+
+      // 一般境內股利模式
+      const isOverNhi = divIncome >= 20000;
+      const nhiBase = Math.min(divIncome, 10000000);
+      const nhiFee = isOverNhi ? Math.round(nhiBase * 0.0211) : 0;
+
+      const rawTaxCredit = Math.round(divIncome * 0.085);
+      const isTaxCapped = rawTaxCredit > 80000;
+      const taxCredit = Math.min(80000, rawTaxCredit);
+
+      if (isOverNhi) {
+        nhiBadge.textContent = '已達 2 萬門檻';
+        nhiBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300';
+        nhiFeeEl.textContent = `−${fmtInt(nhiFee)} 元`;
+        nhiFeeEl.className = 'text-lg font-bold text-amber-600 dark:text-amber-400 mt-1.5';
+      } else {
+        nhiBadge.textContent = '未達 2 萬免扣';
+        nhiBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700 dark:bg-green-950/60 dark:text-green-400';
+        nhiFeeEl.textContent = '0 元';
+        nhiFeeEl.className = 'text-lg font-bold text-slate-900 dark:text-white mt-1.5';
+      }
+
+      if (totalCash >= nhiFee) {
+        netCashEl.textContent = `扣健保後實領現金：${fmtInt(totalCash - nhiFee)} 元`;
+      } else {
+        netCashEl.textContent = `現金不足代扣，另須補繳健保費 ${fmtInt(nhiFee - totalCash)} 元`;
+      }
+
+      taxCreditEl.textContent = `${fmtInt(taxCredit)} 元`;
+      taxCreditEl.className = 'text-lg font-bold text-blue-600 dark:text-blue-400 mt-1.5';
+
+      if (isTaxCapped) {
+        taxBadge.textContent = '已達 8 萬上限';
+        taxBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300';
+        taxNote.textContent = `原 8.5% 為 ${fmtInt(rawTaxCredit)} 元，受全年上限 8 萬元限制`;
+      } else {
+        taxBadge.textContent = '合併計稅適用';
+        taxBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400';
+        taxNote.textContent = '每申報戶全年抵減上限 80,000 元';
+      }
     }
 
     calcDiv();

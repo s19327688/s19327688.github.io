@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於本站與聯絡方式｜台股計算工具箱</title>
+  <meta name="description" content="了解台股計算工具箱的開發初衷、免費工具列表、計算規則依據與問題回報聯絡方式。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://s19327688.github.io/about.html">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="關於本站與聯絡方式｜台股計算工具箱">
+  <meta property="og:description" content="免費、免登入、專為台灣投資人打造的台股損益、現股當沖與除權息試算工具站。">
+  <meta property="og:url" content="https://s19327688.github.io/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="台股計算工具箱">
+  <meta property="og:locale" content="zh_TW">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9742928945974818"
+    crossorigin="anonymous"></script>
+
+  <!-- 結構化資料 JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "關於台股計算工具箱",
+    "description": "介紹台股計算工具箱的服務宗旨、工具特色與站長聯絡方式。",
+    "url": "https://s19327688.github.io/about.html",
+    "inLanguage": "zh-Hant",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "台股計算工具箱",
+      "url": "https://s19327688.github.io/",
+      "email": "your-email@example.com"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+  <div id="site-navbar" class="sticky top-0 z-30 min-h-[56px] bg-slate-900"></div>
+
+  <main class="max-w-3xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow">
+    <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-7 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+
+      <!-- 標題 -->
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">關於本站與聯絡方式</h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5">專為台灣股市投資人打造的免費、免登入即時試算工具箱</p>
+      </header>
+
+      <!-- 一、開發初衷 -->
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">一、網站宗旨與特色</h2>
+        <p>
+          <strong>「台股計算工具箱」</strong>的開發初衷，是讓台灣投資人在看盤或規劃交易前，能用最直覺、無干擾的介面快速掌握實際交易成本。不論是電腦看盤或手機盤中操作，打開網頁即可使用，無需註冊帳號或下載 App。
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>貼近台股真實規則：</strong>內建台股 6 級升降單位（跳動檔位）、券商電子折數、最低手續費門檻，以及一般個股、ETF 與現股當沖的證交稅差異。</li>
+          <li><strong>重視手機操作手感與隱私：</strong>所有試算皆於使用者瀏覽器本機端即時完成，不蒐集任何個人下單紀錄，並支援亮／暗色模式與偏好設定自動記憶。</li>
+        </ul>
+      </section>
+
+      <!-- 二、站內工具與教學總覽 -->
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">二、本站提供的免費資源</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="./index.html" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 transition">
+            <div class="font-bold text-slate-900 dark:text-white">買賣損益與手續費計算機</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">試算一般個股與 ETF 損益兩平價、起賺檔位與上下檔位報酬率。</p>
+          </a>
+          <a href="./day-trade.html" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 transition">
+            <div class="font-bold text-slate-900 dark:text-white">現股當沖計算機（做多／做空）</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">套用 0.15% 證交稅減半優惠，支援雙向當沖與手續費折數記憶。</p>
+          </a>
+          <a href="./dividend.html" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 transition">
+            <div class="font-bold text-slate-900 dark:text-white">除權息參考價試算</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">快速計算開盤平盤參考價、填權息所需漲幅與配發總股數。</p>
+          </a>
+          <a href="./fee-guide.html" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 transition">
+            <div class="font-bold text-slate-900 dark:text-white">台股交易規則與除權息教學</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">整理 20 元低消門檻、升降單位表、8.5% 股利抵稅與二代健保規定。</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 三、聯絡我們與問題回報 -->
+      <section class="space-y-4">
+        <h2 id="feedbackTitle" class="text-lg font-bold text-slate-900 dark:text-white">三、聯絡我們與問題回報</h2>
+        <p>
+          如果您在使用計算機的過程中發現數據異常、頁面顯示問題，或有想新增的功能建議，歡迎直接填寫下方表單回報：
+        </p>
+
+        <form id="feedbackForm" class="space-y-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5">
+          <div>
+            <label for="feedbackType" class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">類型</label>
+            <select id="feedbackType" name="類型"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="計算錯誤">計算錯誤</option>
+              <option value="頁面顯示異常">頁面顯示異常</option>
+              <option value="資料有誤">資料有誤</option>
+              <option value="功能建議">功能建議</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="feedbackMessage" class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">問題描述 <span class="text-red-500">*</span></label>
+            <textarea id="feedbackMessage" name="描述" rows="4" required
+              placeholder="請描述遇到的問題，例如輸入了什麼數字、看到什麼結果"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm outline-none focus:ring-2 focus:ring-blue-500 resize-y"></textarea>
+          </div>
+
+          <div>
+            <label for="feedbackEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">您的 Email（選填，方便回覆您）</label>
+            <input type="email" id="feedbackEmail" name="email" placeholder="name@example.com"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <!-- 防垃圾信蜜罐欄位（隱藏） -->
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="_subject" value="台股計算工具箱－網站問題回報">
+          <input type="hidden" name="_template" value="table">
+
+          <p id="feedbackStatus" class="text-sm font-medium hidden" aria-live="polite"></p>
+
+          <button type="submit" id="feedbackSubmit"
+            class="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold transition">
+            送出
+          </button>
+        </form>
+      </section>
+
+      <!-- 四、免責聲明 -->
+      <section class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <p>
+          <strong>免責聲明：</strong>本站所有計算結果與教學內容皆依現行公開法規整理，僅供投資人試算與教育參考之用，不構成任何投資建議或買賣依據。實際費用、稅率與交割金額請以各證券商及臺灣證券交易所公告為準。完整隱私與廣告 Cookie 說明請參閱 <a href="./privacy.html" class="text-blue-600 dark:text-blue-400 hover:underline">隱私權政策</a>。
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="./common.js"></script>
+  <script>
+    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/s19327688@gmail.com';
+
+    document.getElementById('feedbackForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const statusEl = document.getElementById('feedbackStatus');
+      const submitBtn = document.getElementById('feedbackSubmit');
+
+      // 蜜罐欄位被機器人填寫時直接忽略
+      if (form.querySelector('input[name="_honey"]').value) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送出中...';
+      statusEl.className = 'text-sm font-medium text-slate-500 dark:text-slate-400';
+      statusEl.textContent = '正在傳送您的回報...';
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+
+        if (res.ok) {
+          statusEl.className = 'text-sm font-medium text-green-600 dark:text-green-400';
+          statusEl.textContent = '感謝您的回報！我們已收到訊息，會盡快處理。';
+          form.reset();
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (err) {
+        statusEl.className = 'text-sm font-medium text-red-600 dark:text-red-400';
+        statusEl.textContent = '傳送失敗，請稍後再試一次。';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送出';
+      }
+    });
+  </script>
+</body>
+</html>

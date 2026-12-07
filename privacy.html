@@ -23,39 +23,7 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
 
-  <!-- 頂部導覽列 -->
-  <nav class="sticky top-0 z-30 bg-slate-900 text-white shadow-sm border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="flex items-center justify-between h-14">
-        <a href="./index.html" class="text-base sm:text-lg font-bold tracking-wide">台股計算工具箱</a>
-        <div class="hidden md:flex items-center gap-1 text-sm">
-          <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">買賣損益</a>
-          <a href="./day-trade.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">現股當沖</a>
-          <a href="./dividend.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">除權息試算</a>
-          <a href="./fee-guide.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">交易規則教學</a>
-          <a href="./privacy.html" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white font-semibold">隱私權政策</a>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="toggleTheme()" aria-label="切換亮暗模式"
-            class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-          </button>
-          <button onclick="toggleMobileMenu()" aria-label="展開選單"
-            class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-        </div>
-      </div>
-      <div id="mobile-menu" class="hidden md:hidden pb-3 pt-1 space-y-1 text-sm border-t border-slate-800">
-        <a href="./index.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">買賣損益與手續費</a>
-        <a href="./day-trade.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">現股當沖（做多／做空）</a>
-        <a href="./dividend.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">除權息參考價試算</a>
-        <a href="./fee-guide.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">交易規則與費率教學</a>
-        <a href="./privacy.html" class="block px-3 py-2 rounded-lg bg-slate-800 text-white font-semibold">隱私權政策</a>
-      </div>
-    </div>
-  </nav>
+  <div id="site-navbar" class="sticky top-0 z-30 min-h-[56px] bg-slate-900"></div>
 
   <main class="max-w-3xl w-full mx-auto px-4 py-8 flex-grow">
     <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -88,11 +56,7 @@
     </article>
   </main>
 
-  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-8 py-6">
-    <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
-      <p>&copy; 2026 台股計算工具箱</p>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
 
   <script src="./common.js"></script>
 </body>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台股除權息、填權息、股利所得稅 8.5% 與二代健保補充保費完整教學｜台股計算工具箱</title>
+  <meta name="description" content="完整整理台股除權息與填權息概念、最後買進日規則、股利所得稅合併計稅 8.5% 抵減（上限 8 萬）與 28% 分離課稅比較，以及二代健保補充保費 2.11% 門檻與免扣條件。">
+  <meta name="keywords" content="除權息教學, 填權息, 股利所得稅, 8.5%抵減稅額, 28%分離課稅, 二代健保補充保費, 2萬元門檻, ETF收益平準金">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://s19327688.github.io/dividend-guide.html">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="台股除權息、股利所得稅 8.5% 與二代健保補充保費教學｜台股計算工具箱">
+  <meta property="og:description" content="存股族必看！一次搞懂除權息參考價、填權息漲幅、股利報稅二擇一怎麼選，以及避開二代健保 2.11% 補充保費的實用觀念。">
+  <meta property="og:url" content="https://s19327688.github.io/dividend-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="台股計算工具箱">
+  <meta property="og:locale" content="zh_TW">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9742928945974818"
+    crossorigin="anonymous"></script>
+
+  <!-- 結構化資料 JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "台股除權息、填權息、股利所得稅 8.5% 與二代健保補充保費完整教學",
+    "description": "整理台股除權息運作原理、填權息意義、股利所得稅合併計稅與分離課稅比較，以及二代健保補充保費起扣門檻。",
+    "inLanguage": "zh-Hant",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "publisher": {
+      "@type": "Organization",
+      "name": "台股計算工具箱"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "想參與除權息，最晚什麼時候要買進股票？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "最晚必須在「除權息交易日的前一個交易日」收盤前買進並持有，才能參與本次配息配股。若在除權息當天才買進，則無法領取本次股利。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "股利所得稅 8.5% 抵減與 28% 分離課稅哪個比較划算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般而言，綜合所得稅邊際稅率在 5%、12% 或 20% 的投資人，選擇「合併計稅（享 8.5% 抵減，上限 8 萬元）」通常較划算，稅率 5% 者甚至有機會退稅；若邊際稅率達 30% 或 40%，則改選「28% 分離課稅」通常較省稅。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "二代健保補充保費單筆 2 萬元門檻是怎麼計算的？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "單次領取同一檔股票的現金股利與股票股利（按面額 10 元計算）合計達新台幣 20,000 元（含）以上時，將全額扣繳 2.11% 補充保費。若領取來源為資本公積、海外所得（如 KY 股或海外 ETF 配息）或 ETF 收益平準金，則免扣補充保費。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+  <div id="site-navbar" class="sticky top-0 z-30 min-h-[56px] bg-slate-900"></div>
+
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow">
+    <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+
+      <!-- 文章標題與快速導覽 -->
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">台股除權息、填權息、股利所得稅與二代健保教學</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+          領股利不是「左手換右手」就是穩賺，了解除權息參考價、填權息邏輯，並提前掌握股利所得稅 8.5% 抵減與二代健保補充保費門檻，才能把配息真正放進口袋。
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4 text-xs">
+          <a href="#ex-dividend" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">一、除息與除權原理</a>
+          <a href="#fill-dividend" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">二、什麼是填權息</a>
+          <a href="#dividend-tax" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">三、股利所得稅 8.5% vs 28%</a>
+          <a href="#nhi-fee" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">四、二代健保補充保費</a>
+        </div>
+      </header>
+
+      <!-- 一、除息與除權原理 -->
+      <section id="ex-dividend" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">一、什麼是除息、除權？最後買進日怎麼看？</h2>
+        <p>
+          當上市櫃公司將年度盈餘分配給股東時，會分為「配發現金」與「配發股票」兩種形式：
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>除息（現金股利）：</strong>公司直接發放現金給股東，除息當日股價會扣除對應的現金股利。例如配發現金股利 5 元，持有 1 張（1,000 股）可領 5,000 元現金。</li>
+          <li><strong>除權（股票股利）：</strong>公司以盈餘轉增資的方式配發新股給股東，因股本膨脹，除權當日股價會依比例向下調整。台股面額通常為 10 元，因此「股票股利 1 元」代表每 1 股配發 0.1 股（持有 1 張配發 100 股）。</li>
+          <li><strong>參與除權息條件：</strong>最晚必須在<strong>「除權息交易日的前一個交易日」</strong>收盤前買進並持有，才能領取該次股利；除權息當日即使立刻賣出，依然能拿到股利。</li>
+        </ul>
+
+        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+          除權息參考價 ＝ (除權息前一日收盤價 − 現金股利) ÷ (1 ＋ 股票股利 ÷ 10)
+        </div>
+      </section>
+
+      <!-- 二、什麼是填權息 -->
+      <section id="fill-dividend" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">二、填權息與貼權息：為什麼要看填權息漲幅？</h2>
+        <p>
+          除權息當天開盤前，你的總資產其實沒有變多（減少的股價剛好轉成現金或新股）。後續股價走勢決定了這筆股利是否真正獲利：
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60">
+            <h3 class="font-bold text-red-700 dark:text-red-400 mb-1">填權息（真正賺到股利）</h3>
+            <p class="text-xs sm:text-sm">除權息後，股價重新漲回「除權息前一日的收盤價」。此時帳面股價回到原點，領到的現金與配股就是實質獲利。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-green-50/70 dark:bg-green-950/30 border border-green-200 dark:border-green-900/60">
+            <h3 class="font-bold text-green-700 dark:text-green-400 mb-1">貼權息（賺股利賠價差）</h3>
+            <p class="text-xs sm:text-sm">除權息後，股價持續低於除權息參考價，帳面虧損甚至超過領到的股利，屬於尚未填權息的套牢狀態。</p>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          舉例：前一日收盤 100 元、配發現金 5 元與股票 1 元，除權息參考價為 86.36 元，後續股價需上漲 <strong>+15.79%</strong> 回到 100 元才算完全填權息。
+        </p>
+      </section>
+
+      <!-- 三、股利所得稅 -->
+      <section id="dividend-tax" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">三、股利所得稅怎麼報？8.5% 抵減 vs. 28% 分離課稅</h2>
+        <p>
+          每年 5 月申報綜合所得稅時，台灣投資人領取的境內股利所得可採<strong>「二擇一」</strong>方式計稅，報稅系統通常也會自動試算最有利的方案：
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th class="py-2.5 px-4">計稅方式</th>
+                <th class="py-2.5 px-4">計算規則</th>
+                <th class="py-2.5 px-4">適合族群</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 px-4 font-bold text-blue-600 dark:text-blue-400">方案一：合併計稅<br><span class="text-xs font-normal text-slate-500">（8.5% 可抵減稅額）</span></td>
+                <td class="py-3 px-4">股利併入綜合所得總額課稅，同時可享「股利總額 × 8.5%」的抵減稅額，<strong>每申報戶上限 8 萬元</strong>（約對應 94.1 萬元股利）。</td>
+                <td class="py-3 px-4">綜所稅級距為 <strong>5%、12%、20%</strong> 的小資族與一般受薪族。其中 5% 稅率者因抵減率高於稅率，<strong>有機會退稅</strong>。</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">方案二：分離課稅<br><span class="text-xs font-normal text-slate-500">（單一稅率 28%）</span></td>
+                <td class="py-3 px-4">股利不併入綜合所得總額，直接以「股利總額 × 28%」獨立計算應納稅額，不可使用 8.5% 抵減額。</td>
+                <td class="py-3 px-4">綜所稅級距達 <strong>30% 或 40%</strong> 的高所得族群與存股大戶。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-xs sm:text-sm space-y-1">
+          <p class="font-bold text-slate-900 dark:text-white">實算範例（小資族退稅效果）：</p>
+          <p>若年領股利 100,000 元，且綜合所得稅適用 5% 級距：股利產生的稅額為 <code>100,000 × 5% ＝ 5,000 元</code>，但享有 <code>100,000 × 8.5% ＝ 8,500 元</code> 抵減稅額，兩者相抵後等於<strong>倒賺 3,500 元抵稅／退稅額度</strong>。</p>
+        </div>
+      </section>
+
+      <!-- 四、二代健保補充保費 -->
+      <section id="nhi-fee" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">四、二代健保補充保費：2 萬元門檻與免扣條件</h2>
+        <p>
+          除了隔年 5 月的所得稅外，領取股利當下若達到法定門檻，券商或股務代理會直接代扣<strong>二代健保補充保費（費率 2.11%）</strong>。
+        </p>
+
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>起扣門檻（單筆 20,000 元）：</strong>同一檔股票<strong>單次給付</strong>的股利總額達新台幣 <strong>20,000 元（含）以上</strong>時，會就「全額」扣繳 <code>2.11%</code>（例如單次領 20,000 元會被扣 422 元；若只領 19,999 元則完全免扣）。單次扣費上限為 1,000 萬元。</li>
+          <li><strong>股票股利也會計入：</strong>股票股利依面額 10 元計算價值（配發 100 股＝1,000 元）。若同一天同時發放現金與股票股利，會合併計算是否超過 2 萬元。</li>
+          <li><strong>以下 3 種配息來源「免扣」二代健保補充保費：</strong>
+            <ol class="list-decimal pl-5 mt-1.5 space-y-1">
+              <li><strong>ETF 收益平準金：</strong>許多高股息 ETF 的配息組成包含「收益平準金」，此部分屬於投資人本金返還，免計入股利所得稅與二代健保。</li>
+              <li><strong>資本公積配息：</strong>公司以資本公積發放現金股利，免課所得稅與補充保費。</li>
+              <li><strong>海外所得配息：</strong>如 KY 股（註冊地在海外）、美股，或成分股／債券全為海外資產的 ETF（例如美債 ETF），屬海外所得，不課徵二代健保補充保費。</li>
+            </ol>
+          </li>
+        </ul>
+
+        <div class="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-xl p-4 text-sm text-blue-900 dark:text-blue-200">
+          <strong>存股實務提醒：</strong>二代健保是以「單一公司、單次發放」計算。將資金分散至不同檔標的，或選擇<strong>季配息／月配息</strong>標的，較容易讓每次領取的股利維持在 2 萬元門檻以下，自然節省補充保費。
+        </div>
+
+        <!-- 導流至站內工具按鈕 -->
+        <div class="pt-3 flex flex-wrap gap-3">
+          <a href="./dividend.html" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+            前往除權息參考價計算機試算 →
+          </a>
+          <a href="./fee-guide.html" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-sm font-semibold transition">
+            查看手續費與升降單位教學 →
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="./common.js"></script>
+</body>
+</html>

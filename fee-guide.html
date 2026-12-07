@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台股手續費、證交稅與升降單位完整教學｜台股計算工具箱</title>
+  <meta name="description" content="完整整理台股券商手續費 0.1425% 折扣與 20 元低消門檻、一般個股／現股當沖／ETF 證交稅率差異，以及台股與 ETF 股價升降單位（跳動檔位）對照表與實算範例。">
+  <meta name="keywords" content="台股手續費, 證交稅計算, 台股升降單位, 股票跳動檔位, 手續費低消20元, 當沖證交稅, ETF升降單位">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://s19327688.github.io/fee-guide.html">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="台股手續費、證交稅與升降單位完整教學｜台股計算工具箱">
+  <meta property="og:description" content="一次搞懂台股買賣成本結構：手續費折數與低消門檻、各類標的證交稅率，以及個股與 ETF 升降單位對照表。">
+  <meta property="og:url" content="https://s19327688.github.io/fee-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="台股計算工具箱">
+  <meta property="og:locale" content="zh_TW">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9742928945974818"
+    crossorigin="anonymous"></script>
+
+  <!-- 結構化資料 JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "台股手續費、證交稅與升降單位完整教學",
+    "description": "完整整理台股券商手續費計算方式、低消門檻、證交稅率與股價升降單位表。",
+    "inLanguage": "zh-Hant",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "publisher": {
+      "@type": "Organization",
+      "name": "台股計算工具箱"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "手續費打 2.8 折，買多少錢才不會被收 20 元低消？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "以法定費率 0.1425% 打 2.8 折計算，單筆成交金額需達到約 50,126 元以上，折扣後手續費才會超過 20 元；若未達此金額，多數券商整股交易仍會收取 20 元最低手續費。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "股票型 ETF 與一般個股的升降單位一樣嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不一樣。一般上市櫃個股依股價分為 6 個級距（0.01 元至 5 元）；而 ETF 受益憑證僅分為兩個級距：市價未滿 50 元每檔為 0.01 元，50 元（含）以上每檔為 0.05 元。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+  <!-- 頂部導覽列 -->
+  <nav class="sticky top-0 z-30 bg-slate-900 text-white shadow-sm border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="./index.html" class="text-base sm:text-lg font-bold tracking-wide">台股計算工具箱</a>
+        <!-- 桌機版選單 -->
+        <div class="hidden md:flex items-center gap-1 text-sm">
+          <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">買賣損益</a>
+          <a href="./day-trade.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">現股當沖</a>
+          <a href="./dividend.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">除權息試算</a>
+          <a href="./fee-guide.html" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white font-semibold">交易規則教學</a>
+          <a href="./privacy.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">隱私權政策</a>
+        </div>
+        <!-- 右側主題切換與手機選單鈕 -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme()" aria-label="切換亮暗模式"
+            class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="展開選單"
+            class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- 手機版展開選單 -->
+      <div id="mobile-menu" class="hidden md:hidden pb-3 pt-1 space-y-1 text-sm border-t border-slate-800">
+        <a href="./index.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">買賣損益與手續費</a>
+        <a href="./day-trade.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">現股當沖（做多／做空）</a>
+        <a href="./dividend.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">除權息參考價試算</a>
+        <a href="./fee-guide.html" class="block px-3 py-2 rounded-lg bg-slate-800 text-white font-semibold">交易規則與費率教學</a>
+        <a href="./privacy.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">隱私權政策</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow">
+    <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+
+      <!-- 文章標題與快速導覽 -->
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-5">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">台股手續費、證交稅與升降單位完整教學</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+          在台股進行買賣或現股當沖前，了解交易成本結構與股價跳動檔位（Tick），能幫助你精準估算損益兩平價，避免「看似賺價差、結算卻賠手續費」的狀況。
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4 text-xs">
+          <a href="#broker-fee" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">一、券商手續費與低消</a>
+          <a href="#tax" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">二、證券交易稅率</a>
+          <a href="#tick-size" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">三、台股升降單位表</a>
+          <a href="#example" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-slate-700 dark:text-slate-200 font-medium">四、完整損益實算範例</a>
+        </div>
+      </header>
+
+      <!-- 一、券商手續費 -->
+      <section id="broker-fee" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">一、台股券商手續費怎麼算？</h2>
+        <p>
+          台灣證券商收取的手續費法定上限為成交金額的 <strong>0.1425%（千分之 1.425）</strong>，<strong>買進與賣出各收取一次</strong>，計算結果小數點後通常採無條件捨去。
+        </p>
+        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+          單筆手續費 ＝ 成交股價 × 股數 × 0.1425% × 券商折數（未滿低消以低消計）
+        </div>
+
+        <h3 class="text-base font-bold text-slate-900 dark:text-white pt-1">容易忽略的「20 元低消門檻」</h3>
+        <p>
+          多數券商在整股交易時設有<strong>單筆最低消費 20 元</strong>（部分券商針對盤中／盤後零股提供最低 1 元優惠）。當你的手續費折數越低，需要越高的成交金額才能跨過 20 元低消門檻：
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th class="py-2.5 px-4">券商電子下單折數</th>
+                <th class="py-2.5 px-4">實際單邊費率</th>
+                <th class="py-2.5 px-4">跨過 20 元低消的成交金額</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="py-2.5 px-4 font-medium">無折扣（10 折）</td>
+                <td class="py-2.5 px-4 font-mono">0.1425%</td>
+                <td class="py-2.5 px-4">約 14,035 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">6 折</td>
+                <td class="py-2.5 px-4 font-mono">0.0855%</td>
+                <td class="py-2.5 px-4">約 23,392 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">2.8 折（常見網銀券商）</td>
+                <td class="py-2.5 px-4 font-mono">0.0399%</td>
+                <td class="py-2.5 px-4">約 50,126 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">2 折</td>
+                <td class="py-2.5 px-4 font-mono">0.0285%</td>
+                <td class="py-2.5 px-4">約 70,176 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          提醒：各家券商折讓方式分為「當日交割直接折抵（日退）」與「次月退還至交割戶（月退）」，若為月退，交割當下仍會先以原價扣款。
+        </p>
+      </section>
+
+      <!-- 二、證券交易稅 -->
+      <section id="tax" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">二、證券交易稅（僅賣出時課徵）</h2>
+        <p>
+          證券交易稅是繳交給政府的稅金，<strong>只有在賣出股票時才會課徵</strong>，買進時不收稅，且無折數優惠，小數點無條件捨去至整數。不同標的與交易方式的稅率如下：
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th class="py-2.5 px-4">交易類型／標的</th>
+                <th class="py-2.5 px-4">證交稅率</th>
+                <th class="py-2.5 px-4">備註說明</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="py-2.5 px-4 font-medium">一般上市櫃個股</td>
+                <td class="py-2.5 px-4 font-mono font-bold text-slate-900 dark:text-white">0.3%（千分之 3）</td>
+                <td class="py-2.5 px-4">非當日沖銷之波段或隔日沖交易</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">現股當沖（個股）</td>
+                <td class="py-2.5 px-4 font-mono font-bold text-blue-600 dark:text-blue-400">0.15%（千分之 1.5）</td>
+                <td class="py-2.5 px-4">同日買賣沖銷享稅率減半，做多與做空皆適用</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">股票型 ETF</td>
+                <td class="py-2.5 px-4 font-mono font-bold text-slate-900 dark:text-white">0.1%（千分之 1）</td>
+                <td class="py-2.5 px-4">如 0050、0056、00878 等指數股票型基金</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">債券型 ETF</td>
+                <td class="py-2.5 px-4 font-mono font-bold text-green-600 dark:text-green-400">0%（免徵）</td>
+                <td class="py-2.5 px-4">依現行停徵優惠免繳證交稅，實際期限以財政部公告為準</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 三、台股升降單位表 -->
+      <section id="tick-size" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">三、台股升降單位表（每跳 1 檔是多少錢？）</h2>
+        <p>
+          台股報價並非任意小數都能委託，必須依照股價區間遵循臺灣證券交易所規定的<strong>最小跳動單位（俗稱 1 檔或 1 Tick）</strong>。了解跳動檔位能快速判斷「漲幾檔才會超過交易成本」。
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full text-sm text-center border-collapse">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">一般個股股價區間</th>
+                <th class="py-2.5 px-3">每檔升降單位（1 Tick）</th>
+                <th class="py-2.5 px-3">持有 1 張（1,000股）跳 1 檔價差</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="py-2.5 px-3">未滿 10 元</td>
+                <td class="py-2.5 px-3 font-mono font-semibold">0.01 元</td>
+                <td class="py-2.5 px-3">10 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">10 元（含）～ 未滿 50 元</td>
+                <td class="py-2.5 px-3 font-mono font-semibold">0.05 元</td>
+                <td class="py-2.5 px-3">50 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">50 元（含）～ 未滿 100 元</td>
+                <td class="py-2.5 px-3 font-mono font-semibold">0.10 元</td>
+                <td class="py-2.5 px-3">100 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">100 元（含）～ 未滿 500 元</td>
+                <td class="py-2.5 px-3 font-mono font-semibold">0.50 元</td>
+                <td class="py-2.5 px-3">500 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">500 元（含）～ 未滿 1,000 元</td>
+                <td class="py-2.5 px-3 font-mono font-semibold">1.00 元</td>
+                <td class="py-2.5 px-3">1,000 元</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3">1,000 元（含）以上</td>
+                <td class="py-2.5 px-3 font-mono font-semibold">5.00 元</td>
+                <td class="py-2.5 px-3">5,000 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-xl p-4 text-sm text-blue-900 dark:text-blue-200">
+          <strong>ETF 升降單位特別規則：</strong>與一般個股不同，ETF 受益憑證（如 0050、00878）市價<strong>未滿 50 元時每檔為 0.01 元</strong>，<strong>50 元（含）以上每檔為 0.05 元</strong>，跳動較為細密。
+        </div>
+      </section>
+
+      <!-- 四、完整實算範例 -->
+      <section id="example" class="space-y-4 scroll-mt-20">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">四、完整損益實算範例</h2>
+        <p>
+          假設你以 <strong>100 元</strong>買進 <strong>1 張（1,000 股）</strong>一般個股，券商手續費為 <strong>2.8 折</strong>（低消 20 元），數日後以 <strong>105 元</strong>賣出（非當沖，證交稅 0.3%）：
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>買進成交金額：</strong><code>100 × 1,000 ＝ 100,000 元</code></li>
+          <li><strong>買進手續費：</strong><code>100,000 × 0.1425% × 0.28 ＝ 39.9</code> → 無條件捨去為 <strong>39 元</strong></li>
+          <li><strong>賣出成交金額：</strong><code>105 × 1,000 ＝ 105,000 元</code></li>
+          <li><strong>賣出手續費：</strong><code>105,000 × 0.1425% × 0.28 ＝ 41.895</code> → 無條件捨去為 <strong>41 元</strong></li>
+          <li><strong>賣出證交稅：</strong><code>105,000 × 0.3% ＝ 315 元</code></li>
+          <li><strong>實際淨獲利：</strong><code>(105,000 − 100,000) − (39 ＋ 41 ＋ 315) ＝ +4,605 元</code>（報酬率約 <code>+4.60%</code>）</li>
+        </ul>
+
+        <!-- 導流至站內工具按鈕 -->
+        <div class="pt-3 flex flex-wrap gap-3">
+          <a href="./index.html" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+            前往買賣損益計算機試算 →
+          </a>
+          <a href="./day-trade.html" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white text-sm font-semibold transition">
+            前往現股當沖（做多／做空）試算 →
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-8 py-6">
+    <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
+      <p>免責聲明：本網站教學與試算結果僅供參考，實際手續費折讓規則、證交稅率與升降單位請以各券商及臺灣證券交易所最新公告為準。</p>
+      <p><a href="./privacy.html" class="hover:underline">隱私權政策</a> ・ &copy; 2026 台股計算工具箱</p>
+    </div>
+  </footer>
+
+  <script src="./common.js"></script>
+</body>
+</html>

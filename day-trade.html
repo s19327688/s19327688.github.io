@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台股現股當沖損益計算機｜做多做空、證交稅減半 0.15% 試算｜台股計算工具箱</title>
+  <meta name="description" content="免費台股現股當沖損益計算機，以張為單位，支援做多先買後賣與做空先賣後買，自動套用當沖證交稅減半 0.15% 與券商折扣設定記憶，一眼看出跳幾檔會賺錢。">
+  <meta name="keywords" content="現股當沖計算機, 台股當沖損益, 當沖做空計算, 當沖證交稅減半, 跳幾檔賺錢, 股票當沖試算">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://s19327688.github.io/day-trade.html">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="台股現股當沖損益計算機（做多／做空）｜台股計算工具箱">
+  <meta property="og:description" content="支援做多與做空當沖試算，自動記憶手續費折數與低消，即時顯示起賺檔位與上下檔位損益表。">
+  <meta property="og:url" content="https://s19327688.github.io/day-trade.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="台股計算工具箱">
+  <meta property="og:locale" content="zh_TW">
+
+  <!-- Google AdSense（取得核准碼後取消註解並替換 ca-pub-XXXXXXXXXXXXXXXX）-->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <!-- 結構化資料 JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "台股現股當沖損益計算機",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "現股當沖的證交稅是多少？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "台股現股當沖享有證券交易稅減半優惠，賣出時由千分之三（0.3%）降為千分之一點五（0.15%）；若標的為股票型 ETF，證交稅則為千分之一（0.1%）。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "當沖做空（先賣後買）的損益與證交稅怎麼算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "當沖做空是在進場先賣出時即課徵 0.15% 證交稅與賣出手續費，回補買進時再支付買進手續費。只要回補買價低於進場賣價且價差大於總交易成本即可獲利。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    button { touch-action: manipulation; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+  <!-- 頂部導覽列 -->
+  <nav class="sticky top-0 z-30 bg-slate-900 text-white shadow-sm border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="./index.html" class="text-base sm:text-lg font-bold tracking-wide">台股計算工具箱</a>
+        <div class="hidden md:flex items-center gap-1 text-sm">
+          <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">買賣損益</a>
+          <a href="./day-trade.html" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white font-semibold">現股當沖</a>
+          <a href="./dividend.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">除權息試算</a>
+          <a href="./privacy.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">隱私權政策</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme()" aria-label="切換亮暗模式"
+            class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="展開選單"
+            class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-3 pt-1 space-y-1 text-sm border-t border-slate-800">
+        <a href="./index.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">買賣損益與手續費</a>
+        <a href="./day-trade.html" class="block px-3 py-2 rounded-lg bg-slate-800 text-white font-semibold">現股當沖（做多／做空）</a>
+        <a href="./dividend.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">除權息參考價試算</a>
+        <a href="./privacy.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">隱私權政策</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-grow">
+    <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-6">
+      <!-- 標題列與齒輪設定按鈕 -->
+      <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">台股現股當沖損益計算機</h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">以張（1,000股）為單位，支援做多與做空當沖試算。</p>
+        </div>
+        <button type="button" onclick="toggleDaySettings()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="day-fee-summary">2.8折・低消20元</span>
+        </button>
+      </div>
+
+      <!-- 隱藏的手續費折數與低消設定面板（自動記憶於 localStorage）-->
+      <div id="day-settings-panel" class="hidden mb-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200">手續費設定（自動記憶於本機瀏覽器）</span>
+          <button type="button" onclick="toggleDaySettings()" class="text-xs text-blue-600 dark:text-blue-400 font-medium">完成收合</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">手續費折數</label>
+            <div class="flex items-stretch rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 overflow-hidden">
+              <button type="button" onclick="stepNumber('dayDiscount', -0.1, 0, 10, 1, saveAndCalcDay)" class="px-2.5 bg-slate-100 dark:bg-slate-700 font-bold">−</button>
+              <input type="number" id="dayDiscount" value="2.8" step="0.1" min="0" max="10" inputmode="decimal" onfocus="this.select()" oninput="saveAndCalcDay()"
+                class="w-full px-2 py-2 bg-transparent text-center outline-none text-sm">
+              <button type="button" onclick="stepNumber('dayDiscount', 0.1, 0, 10, 1, saveAndCalcDay)" class="px-2.5 bg-slate-100 dark:bg-slate-700 font-bold">＋</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">手續費低消（元）</label>
+            <div class="flex items-stretch rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 overflow-hidden">
+              <button type="button" onclick="stepNumber('dayMinFee', -1, 0, null, 0, saveAndCalcDay)" class="px-2.5 bg-slate-100 dark:bg-slate-700 font-bold">−</button>
+              <input type="number" id="dayMinFee" value="20" min="0" inputmode="numeric" onfocus="this.select()" oninput="saveAndCalcDay()"
+                class="w-full px-2 py-2 bg-transparent text-center outline-none text-sm">
+              <button type="button" onclick="stepNumber('dayMinFee', 1, 0, null, 0, saveAndCalcDay)" class="px-2.5 bg-slate-100 dark:bg-slate-700 font-bold">＋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第一行：交易方向 ＋ 標的類型 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">當沖方向</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="dayDir" value="long" checked onchange="calcDayTrade()" class="peer sr-only">
+              <div class="text-center py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 peer-checked:border-red-600 peer-checked:bg-red-50 dark:peer-checked:bg-red-950/40 peer-checked:text-red-700 dark:peer-checked:text-red-300 font-semibold">
+                做多（先買後賣）
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="dayDir" value="short" onchange="calcDayTrade()" class="peer sr-only">
+              <div class="text-center py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 peer-checked:border-green-600 peer-checked:bg-green-50 dark:peer-checked:bg-green-950/40 peer-checked:text-green-700 dark:peer-checked:text-green-300 font-semibold">
+                做空（先賣後買）
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">標的類型（當沖證交稅）</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="dayTax" value="0.0015" checked onchange="calcDayTrade()" class="peer sr-only">
+              <div class="text-center py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 peer-checked:border-blue-600 peer-checked:bg-blue-50 dark:peer-checked:bg-blue-950/50 peer-checked:text-blue-700 dark:peer-checked:text-blue-300 font-medium">
+                個股當沖 (0.15%)
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="dayTax" value="0.001" onchange="calcDayTrade()" class="peer sr-only">
+              <div class="text-center py-2.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 peer-checked:border-blue-600 peer-checked:bg-blue-50 dark:peer-checked:bg-blue-950/50 peer-checked:text-blue-700 dark:peer-checked:text-blue-300 font-medium">
+                ETF 當沖 (0.1%)
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二行：進場價格 ＋ 交易張數 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">進場價格（元）</label>
+          <div class="flex items-stretch rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
+            <button type="button" onclick="stepStockPrice('dayEntry', -1, calcDayTrade)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">−</button>
+            <input type="number" id="dayEntry" value="100" step="0.05" min="0" inputmode="decimal" onfocus="this.select()" oninput="calcDayTrade()"
+              class="w-full px-3.5 py-2.5 bg-transparent text-center sm:text-left outline-none text-base font-semibold">
+            <button type="button" onclick="stepStockPrice('dayEntry', 1, calcDayTrade)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">＋</button>
+            <div class="hidden sm:flex flex-col border-l border-slate-300 dark:border-slate-700 w-8">
+              <button type="button" onclick="stepStockPrice('dayEntry', 1, calcDayTrade)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs border-b border-slate-300 dark:border-slate-700">▲</button>
+              <button type="button" onclick="stepStockPrice('dayEntry', -1, calcDayTrade)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs">▼</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">交易張數（1張＝1,000股）</label>
+          <div class="flex items-stretch rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
+            <button type="button" onclick="stepNumber('dayLots', -1, 1, null, 0, calcDayTrade)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">−</button>
+            <input type="number" id="dayLots" value="1" min="1" inputmode="numeric" onfocus="this.select()" oninput="calcDayTrade()"
+              class="w-full px-3.5 py-2.5 bg-transparent text-center sm:text-left outline-none text-base font-semibold">
+            <button type="button" onclick="stepNumber('dayLots', 1, 1, null, 0, calcDayTrade)" class="sm:hidden px-4 bg-slate-100 dark:bg-slate-700 text-lg font-bold">＋</button>
+            <div class="hidden sm:flex flex-col border-l border-slate-300 dark:border-slate-700 w-8">
+              <button type="button" onclick="stepNumber('dayLots', 1, 1, null, 0, calcDayTrade)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs border-b border-slate-300 dark:border-slate-700">▲</button>
+              <button type="button" onclick="stepNumber('dayLots', -1, 1, null, 0, calcDayTrade)" class="flex-1 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 text-xs">▼</button>
+            </div>
+          </div>
+          <div class="flex gap-1.5 mt-2">
+            <button type="button" onclick="setDayLots(1)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">1張</button>
+            <button type="button" onclick="setDayLots(2)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">2張</button>
+            <button type="button" onclick="setDayLots(5)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">5張</button>
+            <button type="button" onclick="setDayLots(10)" class="text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-2.5 py-1.5 rounded-md">10張</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 摘要卡片 -->
+      <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700 mb-5">
+        <div class="grid grid-cols-3 gap-3 text-center sm:text-left">
+          <div>
+            <span class="text-xs text-slate-500 dark:text-slate-400 block">進場成交金額</span>
+            <span id="day-entryAmt" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">100,000 元</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-500 dark:text-slate-400 block">預估平盤總費用</span>
+            <span id="day-flatCost" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">228 元</span>
+          </div>
+          <div>
+            <span id="day-beLabel" class="text-xs text-slate-500 dark:text-slate-400 block">損益兩平賣價</span>
+            <span id="day-breakeven" class="text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400">100.23 元</span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span class="text-slate-600 dark:text-slate-300 font-medium">跳幾檔會賺錢：</span>
+          <span id="day-profitTick" class="font-bold text-red-600 dark:text-red-400">上漲 1 檔（100.50 元）即獲利 +271 元</span>
+        </div>
+      </div>
+
+      <!-- 檔位控制列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">顯示範圍：</span>
+          <button type="button" onclick="setDayRange(5)" id="day-r5" class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">±5檔</button>
+          <button type="button" onclick="setDayRange(10)" id="day-r10" class="text-xs px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold">±10檔</button>
+          <button type="button" onclick="setDayRange(15)" id="day-r15" class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">±15檔</button>
+        </div>
+        <button type="button" onclick="scrollToEntry('day-scroll', true)"
+          class="text-xs px-3 py-1.5 rounded-md bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 font-medium">
+          回進場價
+        </button>
+      </div>
+
+      <!-- 滾動式檔位損益表 -->
+      <div id="day-scroll" class="max-h-[380px] overflow-y-auto overscroll-y-contain rounded-xl border border-slate-200 dark:border-slate-700">
+        <table class="w-full text-sm text-center border-collapse">
+          <thead class="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs">
+            <tr>
+              <th class="py-2.5 px-2">檔位</th>
+              <th id="day-exitCol" class="py-2.5 px-2">出場賣價</th>
+              <th class="py-2.5 px-2">預估淨損益</th>
+              <th class="py-2.5 px-2">報酬率</th>
+              <th class="py-2.5 px-2 hidden sm:table-cell">總費用（費＋稅）</th>
+            </tr>
+          </thead>
+          <tbody id="day-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 廣告版位預留區 -->
+    <div class="my-6 flex justify-center items-center w-full overflow-x-hidden">
+      <div class="min-h-[250px] w-full max-w-[728px] flex justify-center items-center bg-slate-100 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-slate-400 text-sm">
+        <span>廣告版位預留區（可放置 AdSense 或 Adsterra 代碼）</span>
+      </div>
+    </div>
+
+    <!-- SEO 說明與 FAQ -->
+    <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <div>
+        <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">現股當沖做多與做空的成本計算</h2>
+        <p>現股當沖因同日買進與賣出同檔股票，享有<strong>證券交易稅減半（0.15%）</strong>優惠，大幅降低短線進出門檻。無論是先買後賣（做多）或先賣後買（做空），證交稅皆於<strong>賣出那一筆</strong>按成交金額課徵。</p>
+      </div>
+      <div>
+        <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">常見問題（FAQ）</h2>
+        <h3 class="font-semibold text-slate-800 dark:text-slate-200 mt-2">為什麼 100 元附近的股票做多跟做空「起賺檔數」不一樣？</h3>
+        <p class="mt-1">因為台股在 100 元是升降單位的分界點：100 元以上每檔跳動 <code>0.5 元</code>，100 元以下每檔僅跳動 <code>0.1 元</code>。因此 100 元做多上漲 1 檔即賺 500 元（足以覆蓋手續費與稅），但做空下跌 1 檔僅賺 100 元，通常需跌 3 檔才會正式轉虧為盈。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-8 py-6">
+    <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
+      <p>免責聲明：本網站計算結果僅供參考，當沖交易具高度波動與違約交割風險，操作前請務必確認券商實際費率與規定。</p>
+      <p><a href="./privacy.html" class="hover:underline">隱私權政策</a> ・ &copy; 2026 台股計算工具箱</p>
+    </div>
+  </footer>
+
+  <script src="./common.js"></script>
+  <script>
+    let dayRange = 10;
+
+    // 載入記憶的手續費設定
+    (function loadDaySettings() {
+      const savedDisc = localStorage.getItem('dayDiscount');
+      const savedMin = localStorage.getItem('dayMinFee');
+      if (savedDisc !== null) document.getElementById('dayDiscount').value = savedDisc;
+      if (savedMin !== null) document.getElementById('dayMinFee').value = savedMin;
+      updateFeeSummary();
+    })();
+
+    function toggleDaySettings() {
+      document.getElementById('day-settings-panel').classList.toggle('hidden');
+    }
+
+    function updateFeeSummary() {
+      const d = document.getElementById('dayDiscount').value || '2.8';
+      const m = document.getElementById('dayMinFee').value || '20';
+      document.getElementById('day-fee-summary').textContent = `${d}折・低消${m}元`;
+    }
+
+    function saveAndCalcDay() {
+      localStorage.setItem('dayDiscount', document.getElementById('dayDiscount').value);
+      localStorage.setItem('dayMinFee', document.getElementById('dayMinFee').value);
+      updateFeeSummary();
+      calcDayTrade();
+    }
+
+    function setDayLots(val) { document.getElementById('dayLots').value = val; calcDayTrade(); }
+
+    function setDayRange(val) {
+      dayRange = val;
+      [5, 10, 15].forEach(r => {
+        const btn = document.getElementById(`day-r${r}`);
+        btn.className = r === val
+          ? 'text-xs px-2.5 py-1 rounded-md bg-blue-600 text-white font-semibold'
+          : 'text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800';
+      });
+      calcDayTrade();
+    }
+
+    function calcDayTrade() {
+      const dir = document.querySelector('input[name="dayDir"]:checked').value;
+      const isLong = dir === 'long';
+      const entryPrice = parseFloat(document.getElementById('dayEntry').value) || 0;
+      const lots = parseFloat(document.getElementById('dayLots').value) || 0;
+      const shares = lots * 1000;
+      const discount = parseFloat(document.getElementById('dayDiscount').value) || 0;
+      const minFee = parseFloat(document.getElementById('dayMinFee').value) || 0;
+      const taxRate = parseFloat(document.querySelector('input[name="dayTax"]:checked').value);
+      const feeRate = 0.001425 * (discount / 10);
+
+      document.getElementById('day-beLabel').textContent = isLong ? '損益兩平賣價' : '損益兩平回補價';
+      document.getElementById('day-exitCol').textContent = isLong ? '出場賣價' : '回補買價';
+
+      const entryAmt = Math.round(entryPrice * shares);
+      const entryFee = entryAmt > 0 ? Math.max(minFee, Math.floor(entryAmt * feeRate)) : 0;
+      const flatTax = entryAmt > 0 ? Math.floor(entryAmt * taxRate) : 0;
+      const flatTotalCost = entryFee * 2 + flatTax;
+
+      let breakeven = 0;
+      if (shares > 0 && entryPrice > 0) {
+        if (isLong) {
+          const totalCost = entryAmt + entryFee;
+          const byRate = totalCost / (shares * (1 - feeRate - taxRate));
+          const byMinFee = (totalCost + minFee) / (shares * (1 - taxRate));
+          breakeven = Math.max(byRate, byMinFee);
+        } else {
+          const netSell = entryAmt - entryFee - flatTax;
+          const byRate = netSell / (shares * (1 + feeRate));
+          const byMinFee = (netSell - minFee) / shares;
+          breakeven = Math.max(0, Math.min(byRate, byMinFee));
+        }
+      }
+
+      document.getElementById('day-entryAmt').textContent = `${fmtInt(entryAmt)} 元`;
+      document.getElementById('day-flatCost').textContent = `${fmtInt(flatTotalCost)} 元`;
+      document.getElementById('day-breakeven').textContent = `${breakeven.toFixed(2)} 元`;
+
+      const evalExit = (exitPrice) => {
+        const exitAmt = Math.round(exitPrice * shares);
+        const exitFee = exitAmt > 0 ? Math.max(minFee, Math.floor(exitAmt * feeRate)) : 0;
+        if (isLong) {
+          const tax = exitAmt > 0 ? Math.floor(exitAmt * taxRate) : 0;
+          const totalCost = entryFee + exitFee + tax;
+          return { netPnl: (exitAmt - exitFee - tax) - (entryAmt + entryFee), totalCost };
+        } else {
+          const tax = flatTax;
+          const totalCost = entryFee + exitFee + tax;
+          return { netPnl: (entryAmt - entryFee - tax) - (exitAmt + exitFee), totalCost };
+        }
+      };
+
+      // 計算起賺檔位
+      let firstProfitTick = null;
+      let firstProfitPrice = 0;
+      let firstProfitPnl = 0;
+      if (entryPrice > 0 && shares > 0) {
+        let p = entryPrice;
+        const stepDir = isLong ? 1 : -1;
+        for (let t = 1; t <= 50; t++) {
+          p = nextTaiwanPrice(p, stepDir);
+          const { netPnl } = evalExit(p);
+          if (netPnl > 0) {
+            firstProfitTick = t * stepDir;
+            firstProfitPrice = p;
+            firstProfitPnl = netPnl;
+            break;
+          }
+          if (p <= 0.01) break;
+        }
+      }
+
+      const profitEl = document.getElementById('day-profitTick');
+      if (firstProfitTick !== null) {
+        const actionText = isLong ? `上漲 ${Math.abs(firstProfitTick)} 檔` : `下跌 ${Math.abs(firstProfitTick)} 檔`;
+        profitEl.textContent = `${actionText}（${firstProfitPrice.toFixed(2)} 元）即獲利 +${fmtInt(firstProfitPnl)} 元`;
+      } else {
+        profitEl.textContent = '請輸入有效進場價格與張數';
+      }
+
+      // 產生滾動表格
+      const ladder = generateTickLadder(entryPrice, dayRange);
+      const tbody = document.getElementById('day-tbody');
+      tbody.innerHTML = ladder.map(row => {
+        const { netPnl, totalCost } = evalExit(row.price);
+        const roi = entryAmt > 0 ? (netPnl / entryAmt) * 100 : 0;
+
+        const isEntry = row.ticks === 0;
+        const isFirstProfit = row.ticks === firstProfitTick;
+        const sign = netPnl > 0 ? '+' : '';
+        const textColor = netPnl > 0 ? 'text-red-600 dark:text-red-400' : (netPnl < 0 ? 'text-green-600 dark:text-green-400' : 'text-slate-500');
+        const rowBg = isEntry
+          ? 'bg-blue-50/80 dark:bg-blue-950/40 font-semibold'
+          : (isFirstProfit ? 'bg-red-50/70 dark:bg-red-950/30' : '');
+
+        const tickLabel = isEntry
+          ? '<span class="px-2 py-0.5 rounded bg-blue-600 text-white text-xs">進場</span>'
+          : `${row.ticks > 0 ? '+' : ''}${row.ticks}檔` + (isFirstProfit ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px]">起賺</span>' : '');
+
+        return `<tr ${isEntry ? 'data-entry="true"' : ''} class="${rowBg}">
+          <td class="py-2 px-2">${tickLabel}</td>
+          <td class="py-2 px-2 font-mono">${row.price.toFixed(2)}</td>
+          <td class="py-2 px-2 font-bold ${textColor}">${sign}${fmtInt(netPnl)}</td>
+          <td class="py-2 px-2 ${textColor}">${sign}${roi.toFixed(2)}%</td>
+          <td class="py-2 px-2 text-xs text-slate-500 dark:text-slate-400 hidden sm:table-cell">${fmtInt(totalCost)} 元</td>
+        </tr>`;
+      }).join('');
+
+      scrollToEntry('day-scroll');
+    }
+
+    calcDayTrade();
+  </script>
+</body>
+</html>

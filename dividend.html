@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隱私權政策與免責聲明｜台股計算工具箱</title>
+  <meta name="description" content="台股計算工具箱之隱私權政策、Cookie 使用說明、Google AdSense 第三方廣告聲明與免責條款。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://s19327688.github.io/privacy.html">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
+
+  <!-- 頂部導覽列 -->
+  <nav class="sticky top-0 z-30 bg-slate-900 text-white shadow-sm border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="./index.html" class="text-base sm:text-lg font-bold tracking-wide">台股計算工具箱</a>
+        <div class="hidden md:flex items-center gap-1 text-sm">
+          <a href="./index.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">買賣損益</a>
+          <a href="./day-trade.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">現股當沖</a>
+          <a href="./dividend.html" class="px-3 py-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">除權息試算</a>
+          <a href="./privacy.html" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white font-semibold">隱私權政策</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme()" aria-label="切換亮暗模式"
+            class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="展開選單"
+            class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-3 pt-1 space-y-1 text-sm border-t border-slate-800">
+        <a href="./index.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">買賣損益與手續費</a>
+        <a href="./day-trade.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">現股當沖（做多／做空）</a>
+        <a href="./dividend.html" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800">除權息參考價試算</a>
+        <a href="./privacy.html" class="block px-3 py-2 rounded-lg bg-slate-800 text-white font-semibold">隱私權政策</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-3xl w-full mx-auto px-4 py-8 flex-grow">
+    <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <h1 class="text-2xl font-bold text-slate-900 dark:text-white">隱私權政策與免責聲明</h1>
+        <p class="text-xs text-slate-500 mt-1">最後更新日期：2026 年 12 月</p>
+      </div>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">一、資料收集與本機儲存</h2>
+        <p>「台股計算工具箱」（以下簡稱本站）為純前端靜態工具網站，所有輸入之股價、股數與計算結果皆於您的瀏覽器本機端完成運算，<strong>本站不會收集、上傳或儲存您的任何個人身分資訊或交易試算紀錄</strong>。</p>
+        <p>為提升使用體驗，本站會使用瀏覽器的 <code>localStorage</code> 儲存您的偏好設定（如亮／暗色主題、手續費折數與低消），您可隨時透過瀏覽器設定清除。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">二、第三方廣告與 Cookie 使用說明</h2>
+        <p>本站使用 Google AdSense 及其他第三方廣告服務商來投放廣告。第三方供應商（包括 Google）會使用 Cookie 根據使用者先前造訪本站或其他網站的紀錄來放送廣告。</p>
+        <p>Google 使用廣告 Cookie 可讓 Google 及其合作夥伴根據使用者造訪本站和網際網路上其他網站的紀錄，向使用者放送個人化廣告。您可以前往 <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 underline">Google 廣告設定</a> 選擇停用個人化廣告。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">三、免責聲明</h2>
+        <p>本站所提供之所有計算工具與公式說明（包含手續費、證交稅、損益兩平價與除權息參考價）皆僅供試算與教育參考之用，不構成任何形式之投資建議或買賣依據。實際交易費用、折讓方式與結算金額請以各證券商及臺灣證券交易所正式公告為準，使用者應自行承擔一切投資風險。</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">四、政策修訂</h2>
+        <p>本站保留隨時修訂本隱私權政策之權利，修訂後的條款將直接公佈於本頁面，不另行個別通知。</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-8 py-6">
+    <div class="max-w-5xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; 2026 台股計算工具箱</p>
+    </div>
+  </footer>
+
+  <script src="./common.js"></script>
+</body>
+</html>
